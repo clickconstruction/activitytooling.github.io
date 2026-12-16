@@ -5,11 +5,12 @@ const watch = document.querySelector("#watch");
 
 const scene = document.querySelector("#scene");
 const captions = [
-  [0, "Chrome leads the list. Its 77 processes use nearly 10 GB of memory."],
-  [4.5, "Open Chrome to see that its 51 renderers use over three quarters of its memory."],
-  [9, "Compare individual renderers. The largest uses about 509 MB."],
-  [12, "Switch to CPU to see which helpers are busy right now."],
-  [19, "Rewind from 7.9% CPU to see when Chrome was using 18%."]
+  [0, "Set a baseline before starting a task. Studio is using 2 GiB of memory."],
+  [4.5, "An export starts. Watch Studio’s tile grow as it uses more memory."],
+  [7.5, "Changes puts Studio first. Its memory use has risen by 4.5 GiB."],
+  [12.5, "Open Studio. The new Export process accounts for all 4.5 GiB of the increase."],
+  [17.5, "Switch to CPU. Studio takes up most of the ring."],
+  [21.5, "Open Studio to see four processes sharing about 55% of the Mac’s CPU."]
 ];
 
 function selectChapter() {
@@ -27,7 +28,7 @@ function playFrom(seconds) {
   const playback = tour.play();
   tour.currentTime = seconds;
   playback.catch(() => {
-    if (tour.error) watch.href = "./local-activity.mp4";
+    if (tour.error) watch.href = "./preview-030.mp4";
   });
 }
 watch.addEventListener("click", event => {
@@ -48,7 +49,7 @@ tour.addEventListener("ended", () => cues.forEach(button => button.removeAttribu
 tour.querySelector("source").addEventListener("error", () => {
   chapters.hidden = true;
   scene.hidden = true;
-  watch.href = "./local-activity.mp4";
+  watch.href = "./preview-030.mp4";
 });
 selectChapter();
 chapters.hidden = false;
