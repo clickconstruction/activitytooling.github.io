@@ -8,23 +8,45 @@
 <link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./style.css">
 <script defer src="./preview.js"></script>
+<script defer src="./tour.js"></script>
 </head>
 <body id="top">
 <header>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="#top"><img width="38" height="38" alt="" src="./icon.svg">Local Activity</a>
-<div class="links"><a href="#map">Resource map</a><a href="#mcp">MCP</a><a href="#questions">FAQ</a><a class="pill" href="#download">Download ↓</a></div>
+<div class="links"><a href="#demo">Demo</a><a href="#map">Resource map</a><a href="#mcp">MCP</a><a href="#questions">FAQ</a><a class="pill" href="#download">Download ↓</a></div>
 </nav>
 </header>
 <main>
 <section class="hero">
 <div class="intro wrap">
-<p class="kicker"><span></span>Mac process monitor &nbsp; / &nbsp; MCP server</p>
-<h1>What’s running<br>on your Mac?</h1>
-<p class="lead">Trace a process to its parent app. Explore a live resource map, ask a local model, or connect your assistant through MCP.</p>
-<div class="actions"><a class="primary" href="#download">Get the Mac preview <span aria-hidden="true">↓</span></a><a class="more" href="#mcp">Explore MCP <span aria-hidden="true">→</span></a></div>
+<h1>What’s slowing down your Mac?</h1>
+<p class="lead">See which apps use the most memory, explore their helper processes, and rewind to see what was running during a CPU spike.</p>
+<div class="actions"><a class="primary" href="#download">Get the Mac preview <span aria-hidden="true">↓</span></a><a class="more" id="watch" href="#demo"><span aria-hidden="true">▶</span> Watch the demo <span class="duration">0:25</span></a></div>
 </div>
-<div id="map" class="window wrap">
+<div class="demo wrap" id="demo">
+<video id="tour" controls playsinline preload="none" poster="./local-activity.jpg" width="1800" height="1000" aria-label="Local Activity on Mac, a 25-second silent walkthrough" aria-describedby="demo-text">
+<source src="./local-activity.mp4" type="video/mp4">
+<a href="./local-activity.mp4">Open the screen recording</a>
+</video>
+<div class="chapters" role="group" aria-label="Play from a chapter" hidden>
+<button data-time="0"><span>0:00</span> Memory</button>
+<button data-time="4.5"><span>0:04</span> Helpers</button>
+<button data-time="12"><span>0:12</span> CPU</button>
+<button data-time="19"><span>0:19</span> Rewind</button>
+</div>
+<p id="scene" hidden></p>
+</div>
+<details class="transcript wrap"><summary>Read the walkthrough</summary>
+<p id="demo-text">In this recording, Chrome’s 77 processes use nearly 10 GB. Selecting Chrome on the resource map reveals that 51 renderers account for more than three quarters of that memory. Open the group to see individual processes. The largest uses about 509 MB. Switch to CPU, then rewind the map to see an earlier reading of 18% compared with 7.9% a few moments later. Here, 100% represents one CPU core.</p>
+</details>
+</section>
+<section class="practice" id="map">
+<div class="wrap">
+<h2>Try the resource map</h2>
+<p class="lead">Pick an app to explore its helpers. Switch between memory, CPU, and disk activity using sample data.</p>
+</div>
+<div class="window wrap">
 <div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Resource Map</strong><div class="metric" role="group" aria-label="Resource"><button aria-pressed="true">Memory</button><button aria-pressed="false">CPU</button><button aria-pressed="false">Disk I/O</button></div><span class="sample">Sample data</span></div>
 <div class="workspace">
 <div class="chart">
