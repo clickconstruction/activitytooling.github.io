@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Activity — A resource map and MCP server for Mac</title>
+<meta name="description" content="See which apps use your Mac’s memory, trace a process to its parent and ask questions with a local model or a read-only MCP client.">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./preview.js"></script>
+</head>
+<body id="top">
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#top"><img width="38" height="38" alt="" src="./icon.svg">Local Activity</a>
+<div class="links"><a href="#map">Resource map</a><a href="#mcp">MCP</a><a href="#questions">FAQ</a><a class="pill" href="#download">Download ↓</a></div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro wrap">
+<p class="kicker"><span></span>Mac process monitor &nbsp; / &nbsp; MCP server</p>
+<h1>What’s running<br>on your Mac?</h1>
+<p class="lead">Trace a process to its parent app. Explore a live resource map, ask a local model, or connect your assistant through MCP.</p>
+<div class="actions"><a class="primary" href="#download">Get the Mac preview <span aria-hidden="true">↓</span></a><a class="more" href="#mcp">Explore MCP <span aria-hidden="true">→</span></a></div>
+</div>
+<div id="map" class="window wrap">
+<div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Resource Map</strong><div class="metric" role="group" aria-label="Resource"><button aria-pressed="true">Memory</button><button aria-pressed="false">CPU</button><button aria-pressed="false">Disk I/O</button></div><span class="sample">Sample data</span></div>
+<div class="workspace">
+<div class="chart">
+<svg id="rings" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+<button id="center" aria-label="Back to all apps"><span id="scope">All apps</span><b id="total"></b><span id="unit"></span></button>
+</div>
+<div class="list">
+<div class="heading"><button id="back" hidden aria-label="Return to all apps">←</button><h2 id="group">All apps</h2></div>
+<p id="tip">Choose a ring or app to see its helpers.</p>
+<div id="rows" aria-live="polite"></div>
+</div>
+</div>
+<noscript>Turn on JavaScript to try the example resource map.</noscript>
+<div class="caption">Interactive preview · These fictional readings stay in your browser.</div>
+</div>
+</section>
+<section id="mcp" class="wrap split">
+<div><p class="kicker">Read-only MCP</p><h2>Give your assistant a view of your Mac.</h2>
+<p class="copy">Ask which apps are using memory or what launched a group of helpers. Five tools return fresh measurements without giving the assistant a way to quit processes.</p>
+<p class="copy">In Local Activity, choose <strong>Monitor → Connect MCP</strong>. Copy the Codex or JSON configuration into a trusted client and restart the client.</p></div>
+<div class="tools"><h3>Try asking your assistant</h3>
+<details open><summary>“Where did all these Node processes come from?”</summary><p><code>find_processes</code> groups matches by app and direct parent. <code>process_ancestry</code> traces a single process ID.</p></details>
+<details><summary>“Why is my Mac low on memory?”</summary><p><code>system_overview</code> checks memory pressure and swap. <code>top_apps</code> ranks app groups by measured use.</p></details>
+<details><summary>“Which app is uploading data?”</summary><p><code>network_activity</code> shows send and receive rates by process. Local connections can be included.</p></details>
+</div>
+</section>
+<section class="download" id="download">
+<div class="wrap split">
+<div><p class="kicker">Mac preview · 0.4.0</p><h2>Local Activity</h2><p class="copy">Apple silicon · macOS 15 or later · 1.68 MB ZIP</p>
+<p class="notice">This preview has an ad hoc signature and hasn’t been notarized by Apple. macOS may block it. If it does, keep your security settings in place and wait for a notarized build.</p>
+<a class="primary" href="https://github.com/clickconstruction/activitytooling.github.io/releases/download/v0.4.0/Local-Activity-0.4.0-arm64.zip">Download for Mac <span aria-hidden="true">↓</span></a></div>
+<div class="verify"><h3>Verify your download</h3>
+<p>Run this in Terminal from the folder containing the ZIP and compare the result with the SHA-256 below.</p>
+<code>shasum -a 256 Local-Activity-0.4.0-arm64.zip</code>
+<samp>f2e36121d13a3c0334bdbc2cff92a46561300c42fba9140de1783c97c1765746</samp>
+<p>Unzip the file and move Local Activity to Applications.</p>
+<a href="https://github.com/clickconstruction/activitytooling.github.io/releases/tag/v0.4.0">Release notes and checksum ↗</a></div>
+</div>
+</section>
+<section id="questions" class="wrap split">
+<div><p class="kicker">Questions</p><h2>Before you start</h2></div>
+<div>
+<details open><summary>Does the app need a model?</summary><p>Monitoring and MCP work without one. Press ⇧⌘K to ask a question on your Mac. Choose Readings only or use an existing Qwen3 4B Instruct, 1.7B or 8B download from Local Messages or Ollama. Local AI requires Ollama in Applications.</p></details>
+<details><summary>What does an MCP client see?</summary><p>Tools can return app and process names, process IDs, parent relationships and resource use. They omit command lines, paths and environment variables. A connected assistant may share results with its provider. Built-in Ask uses a local model with no cloud fallback.</p></details>
+<details><summary>Can Local Activity stop a process?</summary><p>You can request Quit or Force Quit from the Mac app after confirming one of your own processes. Force Quit can lose unsaved work. Neither Ask nor the MCP tools can stop processes.</p></details>
+<details><summary>What does the map show?</summary><p>Each app takes up space in proportion to its measured usage. Select a group to see its helpers. Processes with restricted readings can be missing from the totals. CPU uses one core as 100%.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img width="32" height="32" alt="" src="./icon.svg">Local Activity</a><div class="links"><a href="https://smstooling.com/">Local Messages ↗</a><a href="https://mailtooling.com/">Local Mail ↗</a><a href="https://github.com/clickconstruction/activitytooling.github.io">GitHub ↗</a></div></footer>
+</body></html>
