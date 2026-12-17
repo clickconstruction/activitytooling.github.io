@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Activity Preview for Mac — See what changed</title>
-<meta name="description" content="Compare CPU and memory before and after a task, trace a spike to its process, and review recordings on your Mac with Local Activity Preview.">
+<title>Find what’s slowing down your Mac | Local Activity</title>
+<meta name="description" content="See which apps and background tasks use the most memory and CPU on your Mac. Try the interactive map to see how Local Activity helps you decide what to close.">
 <link rel="icon" href="./mark.png">
-<link rel="stylesheet" href="./style.css?v=030">
-<script defer src="./preview.js?v=030"></script>
-<script defer src="./tour.js?v=030"></script>
+<link rel="stylesheet" href="./style.css?v=031">
+<script defer src="./preview.js?v=031"></script>
+<script defer src="./tour.js?v=031"></script>
 </head>
 <body id="top">
 <header>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="#top"><img width="38" height="38" alt="" src="./mark.png">Local Activity</a>
-<div class="links"><a href="#demo">Demo</a><a href="#map">Resource map</a><a href="#mcp">MCP</a><a href="#questions">FAQ</a><a class="pill" href="#download">Download ↓</a></div>
+<div class="links"><a href="#demo">Demo</a><a href="#map">Try it</a><a href="#mcp">Ask &amp; MCP</a><a href="#questions">FAQ</a><a class="pill" href="#download">Download ↓</a></div>
 </nav>
 </header>
 <main>
 <section class="hero">
 <div class="intro wrap">
-<h1>What changed on your Mac?</h1>
-<p class="lead">Set a baseline, start a task, then see which apps used more memory or CPU. Open an app to find the process behind the spike.</p>
-<div class="actions"><a class="primary" href="#download">Get the Mac preview <span aria-hidden="true">↓</span></a><a class="more" id="watch" href="#demo"><span aria-hidden="true">▶</span> Watch the demo <span class="duration">0:25</span></a></div>
+<h1>Find what’s slowing down your Mac.</h1>
+<p class="lead">See which apps and background tasks use the most memory and CPU so you can decide what to close.</p>
+<div class="actions"><a class="primary" id="watch" href="#demo"><span aria-hidden="true">▶</span> Watch the demo <span class="duration">0:28</span></a><a class="more" href="#map">Try the map <span aria-hidden="true">↓</span></a></div>
 </div>
 <div class="demo wrap" id="demo">
-<video id="tour" controls playsinline preload="none" poster="./preview-030.jpg" width="1740" height="1170" aria-label="Local Activity Preview on Mac, a 25-second silent walkthrough with sample data" aria-describedby="demo-text">
-<source src="./preview-030.mp4" type="video/mp4">
-<a href="./preview-030.mp4">Open the screen recording</a>
+<video id="tour" controls playsinline preload="metadata" poster="./preview-031.jpg" width="1740" height="1170" aria-label="Local Activity Preview on Mac, a 28-second silent walkthrough with sample data" aria-describedby="demo-text">
+<source src="./preview-031.mp4" type="video/mp4">
+<a href="./preview-031.mp4">Open the screen recording</a>
 </video>
 <div class="chapters" role="group" aria-label="Play from a chapter" hidden>
 <button data-time="0"><span>0:00</span> Baseline</button>
-<button data-time="7.5"><span>0:07</span> Changes</button>
-<button data-time="12.5"><span>0:12</span> Process</button>
-<button data-time="17.5"><span>0:17</span> CPU rings</button>
+<button data-time="7.6"><span>0:07</span> Memory</button>
+<button data-time="16.9"><span>0:16</span> CPU</button>
+<button data-time="23.4"><span>0:23</span> Ask</button>
 </div>
 <p id="scene" hidden></p>
-<p class="caption">Local Activity Preview 0.3.0 · Screen recording with simulated readings</p>
+<p class="caption">Local Activity Preview 0.3.1 · Screen recording with simulated readings</p>
 </div>
 <details class="transcript wrap"><summary>Read the walkthrough</summary>
-<p id="demo-text">Studio starts at 2 GiB of memory. After an export begins, the Changes view puts Studio first. Open its tile to see that usage rose to 6.5 GiB. A new process called Export accounts for the entire 4.5 GiB increase. Switch to CPU and open Studio in Rings. Four processes share roughly 55% of the Mac’s total CPU capacity.</p>
+<p id="demo-text">Studio uses 2 GiB of memory before an export. As the export starts, Studio grows to 6.5 GiB. Open Changes and select Studio. The new Export process accounts for the entire 4.5 GiB increase. In CPU Rings, Studio uses 55% of the Mac’s CPU and Export alone uses 51%. Open Ask and choose “What changed?” to see that Studio’s CPU usage rose by 51 percentage points.</p>
 </details>
 </section>
 <section class="practice" id="map">
 <div class="wrap">
-<h2>Try the resource map</h2>
-<p class="lead">Select Studio to find Export. Then switch to CPU to see how the four processes share the work.</p>
+<h2>Which app would you close?</h2>
+<p class="lead">Your Mac slows down while Studio exports a video. Select Studio to see what’s using its memory, then check Browser for tabs you could close.</p>
 </div>
 <div class="window wrap">
-<div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Resource Map</strong><div class="metric" role="group" aria-label="Resource"><button aria-pressed="true">Memory</button><button aria-pressed="false">CPU</button><button aria-pressed="false">Disk I/O</button></div><span class="sample">Sample data</span></div>
+<div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Resource Map</strong><div class="metric" role="group" aria-label="Resource"><button aria-pressed="true">Memory</button><button aria-pressed="false">CPU</button><button aria-pressed="false">Disk I/O</button></div><button class="ask" id="ask" aria-expanded="false" aria-controls="answers"><span aria-hidden="true">✦</span> Ask</button></div>
+<div class="sample-controls">
+<div class="phases" role="group" aria-label="Export timeline"><button aria-pressed="false">Before export</button><button aria-pressed="true">During export</button></div>
+<span class="sample">Simulated readings</span>
+</div>
+<div id="answers" hidden>
+<div class="prompts" role="group" aria-label="Ask about the sample">
+<button aria-pressed="true">What’s using memory?</button><button aria-pressed="false">What’s using CPU?</button><button aria-pressed="false">What launched Export?</button>
+</div>
+<p id="answer" aria-live="polite"></p>
+</div>
 <div class="workspace">
 <div class="chart">
 <svg id="rings" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
@@ -61,24 +71,24 @@
 </div>
 </div>
 <noscript>Turn on JavaScript to try the example resource map.</noscript>
-<div class="caption">Interactive preview · These fictional readings stay in your browser.</div>
+<div class="caption">This demo uses fictional data. It can’t see your Mac or connect to an assistant.</div>
 </div>
 </section>
 <section id="mcp" class="wrap split">
-<div><p class="kicker">Read-only MCP</p><h2>Ask what changed.</h2>
-<p class="copy">Use <strong>Ask</strong> in the app to explore a reading. To compare measurements in a coding assistant, choose <strong>MCP</strong> in the toolbar and copy the Codex or JSON configuration into a trusted client.</p>
-<p class="copy">The assistant takes its own readings. Its seven tools can inspect resource use and trace processes. They can’t stop a process or open your recordings.</p></div>
+<div><p class="kicker">Ask &amp; MCP</p><h2>What’s running in the background?</h2>
+<p class="copy">Select <strong>Ask</strong> next to search to compare CPU and memory, or enter a process ID to see what launched it. These answers work without an AI model.</p>
+<p class="copy">To use a coding assistant, open <strong>Ask → Connect MCP</strong> and copy the configuration into a trusted client. The seven read-only tools take their own measurements. They can’t stop a process or open your recordings.</p></div>
 <div class="tools"><h3>Try asking your assistant</h3>
-<details open><summary>“What changed during my build?”</summary><p>Ask the assistant to save a baseline with <code>pin_reading</code> before the build. Afterward, ask it to run <code>workload_changes</code> in the same session.</p></details>
+<details open><summary>“Which apps are using the most memory?”</summary><p>Check memory pressure and swap with <code>system_overview</code>. Use <code>workload_ranking</code> to compare apps.</p></details>
 <details><summary>“What launched these Node processes?”</summary><p>Use <code>find_processes</code> to locate a process, then <code>launcher_chain</code> to trace its parents.</p></details>
-<details><summary>“Which apps are using the most memory?”</summary><p>Check memory pressure and swap with <code>system_overview</code>. Use <code>workload_ranking</code> to compare apps.</p></details>
+<details><summary>“What changed during my build?”</summary><p>Ask the assistant to save a baseline with <code>pin_reading</code> before the build. Afterward, ask it to run <code>workload_changes</code> in the same session.</p></details>
 <details><summary>“Which process is sending data?”</summary><p>Use <code>network_activity</code> to compare send and receive rates by process.</p></details>
 </div>
 </section>
 <section class="download" id="download">
 <div class="wrap split">
-<div><p class="kicker">Version 0.3.0 · Build 4</p><h2>Local Activity Preview</h2><p class="copy">Apple silicon · macOS 15 or later · 2.07 MB ZIP</p>
-<p class="copy">Already have Local Activity 0.4.0? This is a separate app. You can keep both installed.</p>
+<div><p class="kicker">Public preview · 0.3.0 · Build 4</p><h2>Local Activity Preview</h2><p class="copy">Apple silicon · macOS 15 or later · 2.07 MB ZIP</p>
+<p class="copy">The video shows the upcoming 0.3.1 toolbar. In the current download, Ask is beside the sidebar search field and MCP is in the main toolbar.</p>
 <p class="notice">This preview has an ad hoc signature and hasn’t been notarized by Apple. macOS may block it. If it does, keep your security settings in place and wait for a notarized build.</p>
 <a class="primary" href="https://github.com/clickconstruction/activitytooling.github.io/releases/download/preview-v0.3.0/Local-Activity-Preview-0.3.0-arm64.zip">Download for Mac <span aria-hidden="true">↓</span></a></div>
 <div class="verify"><h3>Verify your download</h3>
@@ -92,7 +102,9 @@
 <section id="questions" class="wrap split">
 <div><p class="kicker">Questions</p><h2>Before you start</h2></div>
 <div>
-<details open><summary>Can I investigate a spike I missed?</summary><p>Drag History back through roughly ten minutes of samples while the app is running. Set a baseline before the spike, return to Latest, then select Changes. Open a workload to compare the processes that joined or left.</p></details>
+<details open><summary>Should I quit the app using the most memory?</summary><p>Check memory pressure in Health first. If it’s high, look for apps or tabs you recognize and no longer need. Save your work, close one, then check whether your Mac feels faster. An app using a lot of memory may be doing work you want to finish.</p></details>
+<details><summary>Will this free up space on my disk?</summary><p>Local Activity shows how much memory (RAM) running apps use. Disk I/O shows how fast they read and write data. Local Activity doesn’t scan for large files or uninstall apps.</p></details>
+<details><summary>Can I investigate a spike I missed?</summary><p>Drag History back through roughly ten minutes of samples while the app is running. Set a baseline before the spike, return to Latest, then select Changes. Open a workload to compare the processes that joined or left.</p></details>
 <details><summary>Can I save a longer session?</summary><p>Choose Record, then Start recording. Select the interval you want to review and save it as a JSON Lines file before quitting. Names are replaced with labels by default. Timestamps and usage can still be sensitive. Unsaved readings are temporary.</p></details>
 <details><summary>Do I need an AI model?</summary><p>Monitoring, comparisons and built-in answers work without a model. For optional local explanations, open Ask and select Manage.</p></details>
 <details><summary>What can a connected assistant see?</summary><p>MCP tools can return process names, IDs, start times, parent relationships and resource use. Your client may forward those details to its provider. Only connect clients you trust.</p></details>

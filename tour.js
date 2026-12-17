@@ -5,12 +5,14 @@ const watch = document.querySelector("#watch");
 
 const scene = document.querySelector("#scene");
 const captions = [
-  [0, "Set a baseline before starting a task. Studio is using 2 GiB of memory."],
-  [4.5, "An export starts. Watch Studio’s tile grow as it uses more memory."],
-  [7.5, "Changes puts Studio first. Its memory use has risen by 4.5 GiB."],
-  [12.5, "Open Studio. The new Export process accounts for all 4.5 GiB of the increase."],
-  [17.5, "Switch to CPU. Studio takes up most of the ring."],
-  [21.5, "Open Studio to see four processes sharing about 55% of the Mac’s CPU."]
+  [0, "Set a baseline before the export. Studio is using 2 GiB of memory."],
+  [4.5, "An export starts. Studio’s tile grows as it uses more memory."],
+  [7.6, "Choose Changes to see which app grew the most."],
+  [10, "Studio is up 4.5 GiB. Open its tile to find out why."],
+  [12.7, "One new process, Export, accounts for the entire 4.5 GiB increase."],
+  [16.9, "Switch to CPU Rings. Studio is using 55% of the Mac’s CPU."],
+  [20, "Select Studio. Export alone is using 51% of the Mac’s CPU."],
+  [23.4, "Open Ask and compare with the baseline. Studio’s CPU use rose by 51 percentage points."]
 ];
 
 function selectChapter() {
@@ -28,7 +30,7 @@ function playFrom(seconds) {
   const playback = tour.play();
   tour.currentTime = seconds;
   playback.catch(() => {
-    if (tour.error) watch.href = "./preview-030.mp4";
+    if (tour.error) watch.href = "./preview-031.mp4";
   });
 }
 watch.addEventListener("click", event => {
@@ -49,7 +51,7 @@ tour.addEventListener("ended", () => cues.forEach(button => button.removeAttribu
 tour.querySelector("source").addEventListener("error", () => {
   chapters.hidden = true;
   scene.hidden = true;
-  watch.href = "./preview-030.mp4";
+  watch.href = "./preview-031.mp4";
 });
 selectChapter();
 chapters.hidden = false;
