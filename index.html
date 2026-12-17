@@ -87,16 +87,16 @@
 </section>
 <section class="download" id="download">
 <div class="wrap split">
-<div><p class="kicker">Public preview · 0.3.0 · Build 4</p><h2>Local Activity Preview</h2><p class="copy">Apple silicon · macOS 15 or later · 2.07 MB ZIP</p>
-<p class="copy">The video shows the upcoming 0.3.1 toolbar. In the current download, Ask is beside the sidebar search field and MCP is in the main toolbar.</p>
+<div><p class="kicker">Public preview · 0.3.1 · Build 12</p><h2>Local Activity Preview</h2><p class="copy">Apple silicon · macOS 15 or later · 2.09 MB ZIP</p>
+<p class="copy">Record a slowdown, then stop and select a time range. Use <strong>Ask</strong> to see which apps peaked before you decide whether to save the recording.</p>
 <p class="notice">This preview has an ad hoc signature and hasn’t been notarized by Apple. macOS may block it. If it does, keep your security settings in place and wait for a notarized build.</p>
-<a class="primary" href="https://github.com/clickconstruction/activitytooling.github.io/releases/download/preview-v0.3.0/Local-Activity-Preview-0.3.0-arm64.zip">Download for Mac <span aria-hidden="true">↓</span></a></div>
+<a class="primary" href="https://github.com/clickconstruction/activitytooling.github.io/releases/download/preview-v0.3.1/Local-Activity-Preview-0.3.1-arm64.zip">Download for Mac <span aria-hidden="true">↓</span></a></div>
 <div class="verify"><h3>Verify your download</h3>
 <p>Run this in Terminal from the folder containing the ZIP and compare the result with the SHA-256 below.</p>
-<code>shasum -a 256 Local-Activity-Preview-0.3.0-arm64.zip</code>
-<samp>93a31fa36e9a34e26084fd435e87d8108c1560f3956574ea940ccec7d2a66343</samp>
+<code>shasum -a 256 Local-Activity-Preview-0.3.1-arm64.zip</code>
+<samp>399fd953496d90e731973aeca6758edcd4a121ab10587d8af7f0113f7bbeed28</samp>
 <p>Unzip the file and move Local Activity Preview to Applications.</p>
-<a href="https://github.com/clickconstruction/activitytooling.github.io/releases/tag/preview-v0.3.0">Release notes and checksum ↗</a></div>
+<a href="https://github.com/clickconstruction/activitytooling.github.io/releases/tag/preview-v0.3.1">Release notes and checksum ↗</a></div>
 </div>
 </section>
 <section id="questions" class="wrap split">
@@ -105,8 +105,8 @@
 <details open><summary>Should I quit the app using the most memory?</summary><p>Check memory pressure in Health first. If it’s high, look for apps or tabs you recognize and no longer need. Save your work, close one, then check whether your Mac feels faster. An app using a lot of memory may be doing work you want to finish.</p></details>
 <details><summary>Will this free up space on my disk?</summary><p>Local Activity shows how much memory (RAM) running apps use. Disk I/O shows how fast they read and write data. Local Activity doesn’t scan for large files or uninstall apps.</p></details>
 <details><summary>Can I investigate a spike I missed?</summary><p>Drag History back through roughly ten minutes of samples while the app is running. Set a baseline before the spike, return to Latest, then select Changes. Open a workload to compare the processes that joined or left.</p></details>
-<details><summary>Can I save a longer session?</summary><p>Choose Record, then Start recording. Select the interval you want to review and save it as a JSON Lines file before quitting. Names are replaced with labels by default. Timestamps and usage can still be sensitive. Unsaved readings are temporary.</p></details>
-<details><summary>Do I need an AI model?</summary><p>Monitoring, comparisons and built-in answers work without a model. For optional local explanations, open Ask and select Manage.</p></details>
+<details><summary>Can I save a longer session?</summary><p>Press Shift-Command-R and choose Start recording. When you stop, choose Save selection to export an interval as JSON Lines. Choose Done to save the full session or delete the temporary recording. Exports hide workload names by default. Timestamps and usage are still visible.</p></details>
+<details><summary>Do I need an AI model?</summary><p>Monitoring and measured answers work without a model. Open Ask and select Manage for optional local AI. With a model enabled, asking about a stopped recording sends your question and a summary of the selected range to that model. The summary hides workload names by default.</p></details>
 <details><summary>What can a connected assistant see?</summary><p>MCP tools can return process names, IDs, start times, parent relationships and resource use. Your client may forward those details to its provider. Only connect clients you trust.</p></details>
 <details><summary>What does 100% CPU mean?</summary><p>The dashboard defaults to Whole Mac, where 100% means all logical cores are busy. Select the CPU info button to switch to Per core. The MCP helper uses 100% for one logical core.</p></details>
 </div>
